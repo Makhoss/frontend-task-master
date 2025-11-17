@@ -20,6 +20,7 @@ export type TaskParams ={
   title: string;
   description : string;
   status : string;
+  dueDate: string;
 }
 
 export type UserLogged ={

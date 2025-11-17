@@ -1,78 +1,20 @@
 import type { TaskParams } from "~/types";
-import { baseUrl } from "~/utils/constante";
-import { getTokenFromStorage } from "~/utils/getUserLogged";
 
 export const TaskItem = ({ task }: { task: TaskParams }) => {
-  const handleStart = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    fetch(`${baseUrl}/tasks/starting/${task.id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-type": "application/json",
-        Authorization: `Bearer ${getTokenFromStorage()}`,
-      },
-    })
-      .then((response) => response.json())
-      .then(({ task }) => {})
-      .catch((error) => {
-        console.error("Échec de la connexion:", error);
-      });
-  };
-  const handleFinishing = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    fetch(`${baseUrl}/tasks/finishing/${task.id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-type": "application/json",
-        Authorization: `Bearer ${getTokenFromStorage()}`,
-      },
-    })
-      .then((response) => response.json())
-      .then(({ task }) => {})
-      .catch((error) => {
-        console.error("Échec de la connexion:", error);
-      });
-  };
-
-   const handleDelete = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    fetch(`${baseUrl}/tasks/${task.id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-type": "application/json",
-        Authorization: `Bearer ${getTokenFromStorage()}`,
-      },
-    })
-      .then((response) => response.json())
-      .then(({ task }) => {})
-      .catch((error) => {
-        console.error("Échec de la connexion:", error);
-      });
-  };
-
   const handleEdit = () => {
     alert("Mode édition activé !");
   };
-  const startingBouton = <button
-          onClick={handleStart}
-          className="px-3 py-1 rounded-xl bg-blue-500 text-white hover:bg-blue-600 transition"
-        >
-          Commencer
-        </button>
-   const finishingBouton = <button
-          onClick={handleFinishing}
-          className="px-3 py-1 rounded-xl bg-green-500 text-white hover:bg-green-600 transition"
-        >
-          Terminer
-        </button>     
 
   return (
     <div className="max-w-md bg-white shadow-md rounded-2xl p-4 border">
       <h3 className="text-lg font-bold mb-1">📌 {task.title}</h3>
       <p className="text-gray-600 mb-2">{task.description}</p>
       <p className="text-sm mb-3">
-        <span className="font-semibold">Status :</span>{" "}
-        <span>{task.status}</span>
+        <span className="font-semibold">Status :</span> {task.status}
+      </p>
+      <p className="text-sm mb-3">
+        <span className="font-semibold">Échéance :</span>{" "}
+        {new Date(task.dueDate).toLocaleDateString()}
       </p>
 
       <div className="flex gap-3">
@@ -82,16 +24,6 @@ export const TaskItem = ({ task }: { task: TaskParams }) => {
         >
           Modifier
         </button>
-        <button
-          onClick={handleDelete}
-          className="px-3 py-1 rounded-xl bg-red-500 text-white hover:bg-red-600 transition"
-        >
-          Supprimer
-        </button>
-        { task.status=== "PENDING"
-         ? startingBouton
-         : task.status ==="STARTING" ? finishingBouton : "Terminee"
-        }
       </div>
     </div>
   );
